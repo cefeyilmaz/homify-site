@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion - Homify</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #476EAE 0%, #3a5d96 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #476EAE;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-bottom: 32px;
+        }
+
+        .back-link:hover { opacity: 0.75; }
+
+        h1 {
+            color: #1A1A1A;
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 36px;
+        }
+
+        h2 {
+            color: #476EAE;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 28px 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p, li {
+            color: #555;
+            font-size: 1em;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        ul { padding-left: 20px; margin-bottom: 10px; }
+
+        .steps {
+            background: #f8f9fa;
+            border-radius: 14px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+            counter-reset: steps;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .step:last-child { margin-bottom: 0; }
+
+        .step-number {
+            background: #476EAE;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85em;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step p { margin: 0; }
+
+        .warning-box {
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .warning-box p { color: #e53935; margin: 0; font-weight: 600; }
+
+        .contact-card {
+            background: #f8f9fa;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            border: 1px solid #e9ecef;
+        }
+
+        .contact-card p { margin: 0; }
+
+        .contact-card a { color: #476EAE; font-weight: 700; text-decoration: none; }
+
+        .divider { height: 1px; background: #eee; margin: 36px 0; }
+
+        .footer { color: #999; font-size: 0.9em; text-align: center; margin-top: 40px; }
+
+        @media (max-width: 600px) {
+            .container { padding: 40px 25px; }
+            h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Homify</a>
+
+        <h1>🗑️ Account Deletion</h1>
+        <p class="subtitle">You can permanently delete your Homify account at any time. This page explains what happens when you delete your account and how to do it.</p>
+
+        <div class="divider"></div>
+
+        <h2>What Gets Deleted</h2>
+        <p>When you delete your account, the following data is permanently removed:</p>
+        <ul>
+            <li>Your account credentials (email, name, profile photo)</li>
+            <li>All homes you have created</li>
+            <li>All tasks and rooms within those homes</li>
+            <li>Your notification preferences and settings</li>
+            <li>Your subscription history (active subscriptions must be cancelled separately)</li>
+        </ul>
+
+        <div class="warning-box">
+            <p>⚠️ This action is permanent and cannot be undone. All your data will be deleted immediately and cannot be recovered.</p>
+        </div>
+
+        <h2>How to Delete Your Account In-App</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <p>Open the Homify app and sign in to your account.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <p>Tap the <strong>Profile</strong> tab in the bottom navigation bar.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <p>Scroll to the bottom of your profile and tap <strong>"Hesabı Sil"</strong> (Delete Account).</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <p>Confirm the deletion in the dialog that appears. Your account will be permanently deleted immediately.</p>
+            </div>
+        </div>
+
+        <h2>Cancel Subscription First</h2>
+        <p>If you have an active subscription, please cancel it before deleting your account to avoid further charges:</p>
+        <ul>
+            <li>Open <strong>Settings</strong> on your iPhone</li>
+            <li>Tap your name → <strong>Subscriptions</strong></li>
+            <li>Select <strong>Homify</strong> → <strong>Cancel Subscription</strong></li>
+        </ul>
+
+        <h2>Request Deletion by Email</h2>
+        <p>If you're unable to access the app, you can request account deletion by emailing us:</p>
+        <div class="contact-card">
+            <p>📧 <a href="mailto:homifyapp13@gmail.com">homifyapp13@gmail.com</a> — Include your registered email address in the request.</p>
+        </div>
+        <p>We will process your request within 30 days.</p>
+
+        <div class="footer">
+            <p>© 2025 Homify. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
