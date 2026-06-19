@@ -86,48 +86,57 @@
         <a href="index.html" class="back-link">← Back to Homify</a>
 
         <h1>📄 Privacy Policy</h1>
-        <p class="updated">Last updated: April 1, 2026</p>
+        <p class="updated">Last updated: June 19, 2026</p>
 
-        <p>Welcome to Homify. We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you use the Homify app.</p>
+        <p>Welcome to Homify. We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, process, and safeguard information when you use the Homify app.</p>
 
         <div class="divider"></div>
 
         <h2>1. Information We Collect</h2>
-        <p>We collect the following information when you use Homify:</p>
+        <p>We collect and process the following information when you use Homify:</p>
         <ul>
-            <li><strong>Account information:</strong> Name, email address, and profile photo (when you sign up or connect via Google/Apple)</li>
-            <li><strong>Household data:</strong> Homes, rooms, tasks, and member information you create within the app</li>
-            <li><strong>Usage data:</strong> App interactions, feature usage, and crash reports (via Sentry)</li>
-            <li><strong>Push notification tokens:</strong> To send you reminders for your tasks</li>
-            <li><strong>Subscription status:</strong> Managed via RevenueCat for premium features</li>
+            <li><strong>Account and session data:</strong> Homify creates an anonymous, device-based Supabase user ID and session so the app can save your homes, rooms, tasks, reminders, preferences, and subscription state. Your display name and avatar may be stored. Your email address is stored only if you link or restore with Apple, or if you use a legacy email-based account. Apple identity information is used only if you choose Apple backup or restore.</li>
+            <li><strong>Household content:</strong> Homes, rooms, tasks, task assignments, task history or logs, comments if present, invite and membership information, reminder settings, language, and preferences you create or configure in the app.</li>
+            <li><strong>AI room-analysis data:</strong> If you choose AI task suggestions, Homify processes the room photo you take or select, plus related scan metadata described below.</li>
+            <li><strong>Diagnostics and analytics:</strong> We may use crash or error reporting via Sentry if configured, and product analytics via PostHog if enabled. Analytics events may include app opened, onboarding completed, invite sent, paywall viewed, purchase, and auto-distribute used.</li>
+            <li><strong>Push notification tokens:</strong> If you grant notification permission, we use push tokens to send reminders you configure.</li>
+            <li><strong>Subscription and purchase status:</strong> Subscription status and purchase entitlements are handled through RevenueCat and the applicable app store.</li>
         </ul>
 
         <h2>2. How We Use Your Information</h2>
         <ul>
             <li>To provide and operate the Homify service</li>
+            <li>To create and maintain your device-based account/session</li>
+            <li>To save and sync homes, rooms, tasks, reminders, memberships, and preferences</li>
             <li>To send task reminders and notifications you configure</li>
             <li>To manage your subscription and premium features</li>
+            <li>To provide AI room analysis and task suggestions when you request that feature</li>
             <li>To improve the app through crash reports and analytics</li>
             <li>To respond to your support requests</li>
         </ul>
 
-        <h2>3. Third-Party Services</h2>
+        <h2>3. AI Room Analysis</h2>
+        <p>If you use AI Task Suggestions, Homify processes the room photo you take or choose through a Supabase Edge Function named <strong>analyze-room</strong> so it can identify a room or area and suggest cleaning or maintenance tasks. AI analysis starts only when you use this feature, and suggestions are shown for your review before tasks are created.</p>
+        <p>Scan metadata may include your user ID, home ID, locale, MIME type, approximate image size, AI room label or type, suggested tasks, selected task indexes, created task IDs, status or error code, and monthly usage count. AI scan records are stored privately and used to operate the feature, enforce the current quota of 30 successful analyses per month, troubleshoot errors, and improve reliability.</p>
+
+        <h2>4. Third-Party Services</h2>
         <p>Homify uses the following third-party services, each with their own privacy policies:</p>
         <ul>
-            <li><strong>Supabase</strong> — Database and authentication (supabase.com/privacy)</li>
-            <li><strong>Google Sign-In</strong> — Optional OAuth login (policies.google.com/privacy)</li>
-            <li><strong>Apple Sign-In</strong> — Optional OAuth login (apple.com/privacy)</li>
+            <li><strong>Supabase</strong> — Authentication, database, private storage, and Edge Functions (supabase.com/privacy)</li>
+            <li><strong>Google Gemini API</strong> — AI room photo analysis and task suggestion generation (policies.google.com/privacy)</li>
+            <li><strong>Apple Sign-In</strong> — Optional account backup and restore (apple.com/privacy)</li>
             <li><strong>RevenueCat</strong> — Subscription management (revenuecat.com/privacy)</li>
             <li><strong>Sentry</strong> — Crash reporting (sentry.io/privacy)</li>
+            <li><strong>PostHog</strong> — Product analytics, if enabled (posthog.com/privacy)</li>
         </ul>
 
-        <h2>4. Data Storage & Security</h2>
-        <p>Your data is stored securely on Supabase servers with row-level security (RLS) enabled. We use HTTPS for all data in transit and follow industry best practices to protect your information.</p>
+        <h2>5. Data Storage &amp; Security</h2>
+        <p>Your data is stored on Supabase with access controls such as row-level security (RLS). Private AI scan records and related storage are restricted to authenticated, authorized app flows. We use HTTPS for data in transit and follow reasonable security practices to protect your information.</p>
 
-        <h2>5. Data Sharing</h2>
-        <p>We do not sell, trade, or rent your personal information to third parties. We only share data with service providers listed above, strictly to operate the app.</p>
+        <h2>6. Data Sharing</h2>
+        <p>We do not sell, trade, or rent your personal information to third parties. We share data with the service providers listed above only as needed to operate Homify, provide subscriptions, send notifications, process requested AI analysis, maintain security, improve reliability, and respond to support requests.</p>
 
-        <h2>6. Your Rights</h2>
+        <h2>7. Your Rights</h2>
         <p>You have the right to:</p>
         <ul>
             <li>Access the personal data we hold about you</li>
@@ -137,18 +146,18 @@
         </ul>
         <p>To exercise these rights, visit our <a href="account-deletion.html" style="color:#476EAE;font-weight:600;">Account Deletion</a> page or contact us at the email below.</p>
 
-        <h2>7. Children's Privacy</h2>
+        <h2>8. Children's Privacy</h2>
         <p>Homify is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us personal data, please contact us immediately.</p>
 
-        <h2>8. Changes to This Policy</h2>
+        <h2>9. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. We will notify you of significant changes by updating the date at the top of this page. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
 
-        <h2>9. Contact Us</h2>
+        <h2>10. Contact Us</h2>
         <p>If you have any questions about this Privacy Policy, please contact us at:</p>
         <p><strong>Email:</strong> <a href="mailto:homifyapp13@gmail.com" style="color:#476EAE;">homifyapp13@gmail.com</a></p>
 
         <div class="footer">
-            <p>© 2025 Homify. All rights reserved.</p>
+            <p>© 2026 Homify. All rights reserved.</p>
         </div>
     </div>
 </body>
