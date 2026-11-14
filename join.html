@@ -1,0 +1,318 @@
+<!doctype html>
+<!--
+  Homify invite landing page.
+  Published at https://cefeyilmaz.github.io/homify-site/join.html (homify-site repo, GitHub Pages).
+  Source of truth: docs/site/join.html in the app repo. Copy it to the site repo as-is.
+
+  The invite code travels in the URL fragment (join.html#9F3A1C). Browsers never send the
+  fragment to the server, so the code does not appear in any access log. This page has no
+  trackers, no analytics, no cookies and no external scripts, fonts or images.
+
+  "Open Homify"  -> homify://join?code=CODE (handled in App.tsx; the app shows the home
+                    name and asks for confirmation before joining).
+  "Get the app"  -> copies the code to the clipboard, then opens the App Store. After
+                    installing, the invitee taps "I was invited" and then "Paste".
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Join a home on Homify</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1d2130;
+    --muted: #5d6475;
+    --accent: #00a88c;
+    --accent-text: #ffffff;
+    --border: #e3e6ee;
+    --code-bg: #eef7f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10131a;
+      --card: #191d27;
+      --text: #f1f3f8;
+      --muted: #a3a9b8;
+      --accent: #19c3a5;
+      --accent-text: #08110f;
+      --border: #2a3040;
+      --code-bg: #14302b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  main {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 22px 24px;
+    text-align: center;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0; color: var(--muted); font-size: 15px; }
+  .code-label { margin-top: 22px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .code {
+    margin: 8px auto 0;
+    padding: 14px 10px;
+    border-radius: 16px;
+    background: var(--code-bg);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--text);
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 999px;
+    border: 0;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+  .hint { margin-top: 18px; font-size: 13px; }
+  .status { margin-top: 10px; font-size: 13px; min-height: 1.2em; color: var(--accent); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">HOMIFY</p>
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+
+  <div id="code-block">
+    <p class="code-label" id="code-label"></p>
+    <div class="code" id="code" aria-live="polite"></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" id="open" href="#"></a>
+    <button class="btn btn-secondary" id="get" type="button"></button>
+  </div>
+  <p class="status" id="status" role="status"></p>
+  <p class="hint" id="hint"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP_STORE = 'https://apps.apple.com/app/id6762223115';
+
+  var COPY = {
+    en: {
+      title: 'You’re invited to a home on Homify',
+      lead: 'Join to share the chores. Everyone sees the same tasks and anyone can tick them off.',
+      codeLabel: 'Invite code',
+      open: 'Open Homify',
+      get: 'Get the app',
+      copied: 'Code copied. Paste it in Homify after installing.',
+      hint: 'New to Homify? Tap “Get the app”. When it opens, choose “I was invited” and tap “Paste”.',
+      missingTitle: 'This invite link has no code',
+      missingLead: 'Ask the person who invited you to send the link again, or type the 6-character code in Homify.',
+      tabTitle: 'Join a home on Homify'
+    },
+    tr: {
+      title: 'Homify’da bir eve davet edildin',
+      lead: 'Ev işlerini paylaşmak için katıl. Herkes aynı görevleri görür, her görevi herkes işaretleyebilir.',
+      codeLabel: 'Davet kodu',
+      open: 'Homify’ı aç',
+      get: 'Uygulamayı indir',
+      copied: 'Kod kopyalandı. Kurduktan sonra Homify’da yapıştır.',
+      hint: 'Homify yüklü değil mi? “Uygulamayı indir”e dokun. Açılınca “Davet edildim”i seç ve “Yapıştır”a dokun.',
+      missingTitle: 'Bu davet bağlantısında kod yok',
+      missingLead: 'Seni davet eden kişiden bağlantıyı yeniden göndermesini iste ya da 6 karakterlik kodu Homify’a yaz.',
+      tabTitle: 'Homify’da bir eve katıl'
+    },
+    es: {
+      title: 'Te han invitado a un hogar en Homify',
+      lead: 'Únete para repartir las tareas. Todos ven las mismas tareas y cualquiera puede marcarlas.',
+      codeLabel: 'Código de invitación',
+      open: 'Abrir Homify',
+      get: 'Descargar la app',
+      copied: 'Código copiado. Pégalo en Homify después de instalarla.',
+      hint: '¿Aún no tienes Homify? Toca «Descargar la app». Al abrirla, elige «Me han invitado» y toca «Pegar».',
+      missingTitle: 'Este enlace de invitación no tiene código',
+      missingLead: 'Pide a quien te invitó que te envíe el enlace otra vez, o escribe el código de 6 caracteres en Homify.',
+      tabTitle: 'Únete a un hogar en Homify'
+    },
+    fr: {
+      title: 'Vous êtes invité dans une maison sur Homify',
+      lead: 'Rejoignez-la pour partager les tâches. Tout le monde voit les mêmes tâches et chacun peut les cocher.',
+      codeLabel: 'Code d’invitation',
+      open: 'Ouvrir Homify',
+      get: 'Télécharger l’app',
+      copied: 'Code copié. Collez-le dans Homify après l’installation.',
+      hint: 'Pas encore Homify ? Touchez « Télécharger l’app ». À l’ouverture, choisissez « On m’a invité » puis « Coller ».',
+      missingTitle: 'Ce lien d’invitation n’a pas de code',
+      missingLead: 'Demandez à la personne qui vous a invité de renvoyer le lien, ou saisissez le code à 6 caractères dans Homify.',
+      tabTitle: 'Rejoindre une maison sur Homify'
+    },
+    de: {
+      title: 'Du bist in ein Zuhause auf Homify eingeladen',
+      lead: 'Tritt bei und teilt euch die Aufgaben. Alle sehen dieselben Aufgaben, und jede kann von allen abgehakt werden.',
+      codeLabel: 'Einladungscode',
+      open: 'Homify öffnen',
+      get: 'App laden',
+      copied: 'Code kopiert. Füge ihn nach der Installation in Homify ein.',
+      hint: 'Noch kein Homify? Tippe auf „App laden“. Wähle beim Öffnen „Ich wurde eingeladen“ und tippe auf „Einfügen“.',
+      missingTitle: 'Dieser Einladungslink hat keinen Code',
+      missingLead: 'Bitte die Person, die dich eingeladen hat, den Link erneut zu senden, oder gib den 6-stelligen Code in Homify ein.',
+      tabTitle: 'Einem Zuhause auf Homify beitreten'
+    },
+    it: {
+      title: 'Sei stato invitato in una casa su Homify',
+      lead: 'Unisciti per dividere le faccende. Tutti vedono le stesse attività e chiunque può spuntarle.',
+      codeLabel: 'Codice di invito',
+      open: 'Apri Homify',
+      get: 'Scarica l’app',
+      copied: 'Codice copiato. Incollalo in Homify dopo l’installazione.',
+      hint: 'Non hai ancora Homify? Tocca «Scarica l’app». All’apertura scegli «Ho un invito» e tocca «Incolla».',
+      missingTitle: 'Questo link di invito non ha un codice',
+      missingLead: 'Chiedi a chi ti ha invitato di rimandarti il link, oppure inserisci il codice di 6 caratteri in Homify.',
+      tabTitle: 'Unisciti a una casa su Homify'
+    }
+  };
+
+  function pickLang() {
+    var prefs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length; i++) {
+      var base = String(prefs[i] || '').toLowerCase().split('-')[0];
+      if (COPY[base]) return base;
+    }
+    return 'en';
+  }
+
+  // Same normalisation as the app (src/utils/inviteCode.ts): drop spaces and dashes,
+  // upper-case, and map letters that are never in a code to the digits they resemble.
+  function normalize(raw) {
+    var map = { O: '0', I: '1', L: '1' };
+    return String(raw || '')
+      .replace(/[\s​-‍﻿-]+/g, '')
+      .toUpperCase()
+      .replace(/[OIL]/g, function (ch) { return map[ch]; });
+  }
+
+  function readCode() {
+    var hash = window.location.hash.replace(/^#/, '');
+    // Accept "#9F3A1C" and "#code=9F3A1C".
+    var match = /(?:^|[&?])code=([^&]*)/.exec(hash);
+    var raw = match ? match[1] : hash;
+    try { raw = decodeURIComponent(raw); } catch (e) { /* keep raw */ }
+    var code = normalize(raw);
+    return /^[A-Z0-9]{6}$/.test(code) ? code : null;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var lang = pickLang();
+  var t = COPY[lang];
+  document.documentElement.lang = lang;
+
+  var el = function (id) { return document.getElementById(id); };
+  var code = readCode();
+
+  function render() {
+    var currentCode = readCode();
+    code = currentCode;
+    document.title = t.tabTitle;
+    el('open').textContent = t.open;
+    el('get').textContent = t.get;
+    el('code-label').textContent = t.codeLabel;
+    el('status').textContent = '';
+
+    if (code) {
+      el('title').textContent = t.title;
+      el('lead').textContent = t.lead;
+      el('hint').textContent = t.hint;
+      el('code').textContent = code;
+      el('code-block').classList.remove('hidden');
+      el('open').classList.remove('hidden');
+      el('open').setAttribute('href', 'homify://join?code=' + encodeURIComponent(code));
+    } else {
+      el('title').textContent = t.missingTitle;
+      el('lead').textContent = t.missingLead;
+      el('hint').textContent = '';
+      el('code').textContent = '';
+      el('code-block').classList.add('hidden');
+      el('open').classList.add('hidden');
+      el('open').setAttribute('href', '#');
+    }
+  }
+
+  el('get').addEventListener('click', function () {
+    var go = function () { window.location.href = APP_STORE; };
+    if (!code) { go(); return; }
+    copyText(code).then(function (ok) {
+      if (ok) el('status').textContent = t.copied;
+      // Let the confirmation show for a moment before leaving the page.
+      setTimeout(go, ok ? 700 : 0);
+    });
+  });
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>
